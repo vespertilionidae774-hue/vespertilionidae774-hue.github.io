@@ -115,7 +115,7 @@ Code, Compile, Run and Debug online from anywhere in world.
         
         </style>
     </head>
-<body id="body" class="light">
+<body id="body" class="getCookie('darklight')">
 <div class="header">
     
     <h1>Inktrail</h1>
@@ -192,11 +192,12 @@ Code, Compile, Run and Debug online from anywhere in world.
         x.innerText = words;
     }
     function setmode(light){
-    if (light = 'light'){
-        setCookie("darklight",'light',365);
-        body.classList.replace("light", "dark");
-        text.innerHTML="<svg id = 'txt' version='1.1' id='Layer_1' viewBox='0 0 64 64'><path fill='none' stroke='#000000' stroke-width='3' d='M 32,4 A 28 28 0 1 0 60 32 A 22 22 0 1 1 32 4'></svg>";
-    }
+        const text = document.getElementById('txt');
+        if (light = 'light'){
+            setCookie("darklight",'light',365);
+            body.classList.replace("light", "dark");
+            text.innerHTML="<svg id = 'txt' version='1.1' id='Layer_1' viewBox='0 0 64 64'><path fill='none' stroke='#000000' stroke-width='3' d='M 32,4 A 28 28 0 1 0 60 32 A 22 22 0 1 1 32 4'></svg>";
+        }
         else {
             setCookie("darklight",'dark',365);
             body.classList.replace("dark", "light");
@@ -206,7 +207,6 @@ Code, Compile, Run and Debug online from anywhere in world.
     }
     function darkmode(){
         const x = document.body;
-        const text = document.getElementById('txt');
         if (body.classList.contains("light")) {
             setmode('dark');
           } else {
