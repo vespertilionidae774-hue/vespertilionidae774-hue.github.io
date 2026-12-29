@@ -205,8 +205,9 @@ Code, Compile, Run and Debug online from anywhere in world.
         }
     }
     function darkmode(){
+        console.log(checkLight());
         const x = document.body;
-        if (body.classList.contains("light") || checkLight == 'light'){
+        if (body.classList.contains("light") || checkLight() == 'light'){
             setmode('dark');
           } else {
             setmode('light');
@@ -222,7 +223,6 @@ Code, Compile, Run and Debug online from anywhere in world.
         return dl;
         }
       }
-    console.log(checkLight());
 
 
 </script>
