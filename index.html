@@ -214,6 +214,15 @@ Code, Compile, Run and Debug online from anywhere in world.
           }
            
     }
+    function checkLight() {
+      let dl = getCookie("darklight");
+      if (dl != "") {
+       return dl;
+      } else {
+        dl = "light";
+        }
+      }
+
 
 </script>
 </body>
