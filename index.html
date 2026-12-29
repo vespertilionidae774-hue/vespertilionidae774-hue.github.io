@@ -181,9 +181,7 @@ Code, Compile, Run and Debug online from anywhere in world.
     }
     function count(){
         let main = document.getElementById('maintext').value;
-        //main = main.replaceAll("\n"," ");
-        //main = main.replaceAll("/ +(?= )/g","");
-        main = main.replace(/\s\s+/g, ' ')
+        main = main.replace(/\s+/g, ' ')
         main = main.trim();
         main = main.split(" ");
         let words = 0;
