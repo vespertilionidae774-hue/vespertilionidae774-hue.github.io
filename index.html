@@ -140,17 +140,39 @@ Code, Compile, Run and Debug online from anywhere in world.
 </div>
 </div>
 <script>
-    function darkmode(){
-        const x = document.body;
-        const text = document.getElementById('txt');
-        if (body.classList.contains("light")) {
-            body.classList.replace("light", "dark");
-            text.innerHTML="<svg id = 'txt' version='1.1' id='Layer_1' viewBox='0 0 64 64'><path fill='none' stroke='#000000' stroke-width='3' d='M 32,4 A 28 28 0 1 0 60 32 A 22 22 0 1 1 32 4'></svg>";
-          } else {
-            body.classList.replace("dark", "light");
-            text.innerHTML="<svg id = 'txt' version='1.1' id='Layer_1' viewBox='0 0 64 64' enable-background='new 0 0 64 64' xml:space='preserve'> <g> <circle fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' cx='32' cy='32' r='18'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='32' y1='10' x2='32' y2='0'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='32' y1='64' x2='32' y2='54'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='54' y1='32' x2='64' y2='32'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='0' y1='32' x2='10' y2='32'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='48' y1='16' x2='56' y2='8'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='8' y1='56' x2='16' y2='48'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='48' y1='48' x2='56' y2='56'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='8' y1='8' x2='16' y2='16'/> </g> </svg>";
-          }
-           
+
+    function download() {
+        const generatedText = document.getElementById('maintext').value;
+        let title = document.getElementById('title').value;
+        if (title == '') {
+            title = "text";
+        }
+        const a = document.createElement('a');
+        a.href = `data:text/plain,${generatedText}`;
+        a.download = title+'.txt';
+        document.body.appendChild(a);
+        a.click();
+    }
+    function setCookie(cname, cvalue, exdays) {
+      const d = new Date();
+      d.setTime(d.getTime() + (exdays*24*60*60*1000));
+      let expires = "expires="+ d.toUTCString();
+      document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    }
+    function getCookie(cname) {
+      let name = cname + "=";
+      let decodedCookie = decodeURIComponent(document.cookie);
+      let ca = decodedCookie.split(';');
+      for(let i = 0; i <ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+          c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+          return c.substring(name.length, c.length);
+        }
+      }
+      return "";
     }
     function count(){
         let main = document.getElementById('maintext').value;
@@ -169,18 +191,30 @@ Code, Compile, Run and Debug online from anywhere in world.
         let x = document.getElementById('wordcount');
         x.innerText = words;
     }
-    function download() {
-        const generatedText = document.getElementById('maintext').value;
-        let title = document.getElementById('title').value;
-        if (title == '') {
-            title = "text";
-        }
-        const a = document.createElement('a');
-        a.href = `data:text/plain,${generatedText}`;
-        a.download = title+'.txt';
-        document.body.appendChild(a);
-        a.click();
+    function setmode(light){
+    if light = 'light'{
+        setCookie("darklight",'light',365);
+        body.classList.replace("light", "dark");
+        text.innerHTML="<svg id = 'txt' version='1.1' id='Layer_1' viewBox='0 0 64 64'><path fill='none' stroke='#000000' stroke-width='3' d='M 32,4 A 28 28 0 1 0 60 32 A 22 22 0 1 1 32 4'></svg>";
     }
+        else {
+            setCookie("darklight",'dark',365);
+            body.classList.replace("dark", "light");
+            text.innerHTML="<svg id = 'txt' version='1.1' id='Layer_1' viewBox='0 0 64 64' enable-background='new 0 0 64 64' xml:space='preserve'> <g> <circle fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' cx='32' cy='32' r='18'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='32' y1='10' x2='32' y2='0'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='32' y1='64' x2='32' y2='54'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='54' y1='32' x2='64' y2='32'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='0' y1='32' x2='10' y2='32'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='48' y1='16' x2='56' y2='8'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='8' y1='56' x2='16' y2='48'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='48' y1='48' x2='56' y2='56'/> <line fill='none' stroke='#FFFFFF' stroke-width='3' stroke-miterlimit='10' x1='8' y1='8' x2='16' y2='16'/> </g> </svg>";
+    
+        }
+    }
+    function darkmode(){
+        const x = document.body;
+        const text = document.getElementById('txt');
+        if (body.classList.contains("light")) {
+            setmode('dark');
+          } else {
+            setmode('light');
+          }
+           
+    }
+
 </script>
 </body>
 </html>
