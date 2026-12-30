@@ -133,7 +133,7 @@ Code, Compile, Run and Debug online from anywhere in world.
 <div class="main">
 <div class="maintext">
 <input id="title" placeholder="Put title here...">
-<textarea id="maintext" oninput="count()" spellcheck="false"></textarea>
+<div id="maintext" contenteditable oninput="count()" spellcheck="false"></div>
 </div>
 <div class="sidebar" spellcheck="false">
     <details>
@@ -147,7 +147,7 @@ Code, Compile, Run and Debug online from anywhere in world.
 <script>
 
     function download() {
-        const generatedText = document.getElementById('maintext').value;
+        const generatedText = document.getElementById('maintext').innerText;
         let title = document.getElementById('title').value;
         if (title == '') {
             title = "text";
@@ -180,7 +180,7 @@ Code, Compile, Run and Debug online from anywhere in world.
       return "";
     }
     function count(){
-        let main = document.getElementById('maintext').value;
+        let main = document.getElementById('maintext').innerText;
         main = main.replace(/\s+/g, ' ')
         main = main.trim();
         main = main.split(" ");
@@ -231,8 +231,6 @@ Code, Compile, Run and Debug online from anywhere in world.
         return dl;
         }
       }
-
-
 </script>
 </body>
 </html>
