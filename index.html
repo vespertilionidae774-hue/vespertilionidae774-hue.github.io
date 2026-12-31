@@ -45,7 +45,7 @@ Code, Compile, Run and Debug online from anywhere in world.
                 height: 90%;
                 padding: 15px;
                 background-color: light-dark(lightgrey,#333);
-                overflow-x: auto;
+                overflow-y: auto;
             }
             @keyframes moveIt {
                 0% {
@@ -75,10 +75,13 @@ Code, Compile, Run and Debug online from anywhere in world.
                 padding-bottom: 1%;
             }
             #maintext {
+                overflow: auto;
+                overflow-x: hidden;
                 margin: auto;
                 width: 98%;
                 height: 90%;
                 font-size: 1.2em;
+                display:inline-block;
                 padding: 1%;
                 background-color: light-dark(white,black);
             }
@@ -147,7 +150,7 @@ Code, Compile, Run and Debug online from anywhere in world.
 <div class="sidebar" spellcheck="false">
     <details>
         <summary>Notes:</summary>
-        <textarea></textarea>
+        <textarea id="notes"></textarea>
     </details>
     <p>Wordcount=<span id="wordcount">0</span></p>
     <button onclick="download()">Download Text</button>
@@ -156,19 +159,18 @@ Code, Compile, Run and Debug online from anywhere in world.
 <script>
 
     function download() {
-        const generatedText = document.getElementById('maintext').innerText.replace("\n","<br>");
+        const generatedText = btoa(document.getElementById('maintext').innerText);
 
         let title = document.getElementById('title').value;
         if (title == '') {
             title = "text";
         }
         const a = document.createElement('a');
-        a.href = "data:text/plain,"+generatedText;
+        a.href = "data:text/plain;base64,"+generatedText;
         a.href = a.href.replace("<br>","\n");
         a.download = title+'.txt';
         document.body.appendChild(a);
         a.click();
-        alert(a.href);
     }
     function setCookie(cname, cvalue, exdays) {
       const d = new Date();
@@ -193,7 +195,8 @@ Code, Compile, Run and Debug online from anywhere in world.
     }
     function count(){
         let main = document.getElementById('maintext').innerText;
-        main = main.replace(/\s+/g, ' ')
+        let element = document.getElementById('maintext');
+        main = main.replace(/\s+/g, ' ');
         main = main.trim();
         main = main.split(" ");
         let words = 0;
@@ -205,6 +208,11 @@ Code, Compile, Run and Debug online from anywhere in world.
         }
         let x = document.getElementById('wordcount');
         x.innerText = words;
+        let breaks = element.children;
+        for (let i = 0, l = breaks.length; i < l; i++) {
+            breaks[i].style = null;
+        }
+        //element.innerHTML = element.innerHTML.replace(/<\/*span[^>]*>/mg,"");
     }
     function setmode(light){
         const text = document.getElementById('txt');
@@ -238,11 +246,18 @@ Code, Compile, Run and Debug online from anywhere in world.
       if (dl != "") {
        return dl;
       } else {
-        setcookie("darklight","light",365);
+        setCookie("darklight","light",365);
         dl = "light";
         return dl;
         }
       }
+    function save() {
+        const generatedText = document.getElementById('maintext').innerText;
+        const title = document.getElementById('title').value;
+        const notes = document.getElementById('notes').value;
+        
+
+    }
 
 </script>
 </body>
