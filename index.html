@@ -45,6 +45,7 @@ Code, Compile, Run and Debug online from anywhere in world.
                 height: 90%;
                 padding: 15px;
                 background-color: light-dark(lightgrey,#333);
+                overflow-x: auto;
             }
             @keyframes moveIt {
                 0% {
@@ -64,22 +65,28 @@ Code, Compile, Run and Debug online from anywhere in world.
                 font-size: 0.9em;
             }
             #title {
-                width: 98%;
-                font-size:1.2em;
-                margin: 7px;
+                height: 5%;
+                margin: auto;
+                width: 50%;
+                font-size:0.9em;
+                margin-bottom: 10px;
+                padding: 1%;
+                padding-top: 1%;
+                padding-bottom: 1%;
             }
             #maintext {
-                width: 100%;
+                margin: auto;
+                width: 98%;
                 height: 90%;
                 font-size: 1.2em;
-                padding: 8px;
+                padding: 1%;
                 background-color: light-dark(white,black);
             }
             .maintext {
                 width:70%;
                 height:100%;
                 border: 5px double #bb1742;
-                padding: 10px;
+                padding: 1.5%;
                 background-image: linear-gradient(0deg,light-dark(#EC94BC,#AC648C),light-dark(#ECA4CC,#BC545C));
                 
             }
@@ -111,7 +118,7 @@ Code, Compile, Run and Debug online from anywhere in world.
                 color: light-dark(white,black);
                 padding:8px;
                 font-size: 1.5em;
-                border-radius: 15px;
+                border-radius: 0.6em;
             }
             .icon {
                 margin-left: auto;
@@ -149,16 +156,19 @@ Code, Compile, Run and Debug online from anywhere in world.
 <script>
 
     function download() {
-        const generatedText = document.getElementById('maintext').innerText;
+        const generatedText = document.getElementById('maintext').innerText.replace("\n","<br>");
+
         let title = document.getElementById('title').value;
         if (title == '') {
             title = "text";
         }
         const a = document.createElement('a');
-        a.href = `data:text/plain,${generatedText}`;
+        a.href = "data:text/plain,"+generatedText;
+        a.href = a.href.replace("<br>","\n");
         a.download = title+'.txt';
         document.body.appendChild(a);
         a.click();
+        alert(a.href);
     }
     function setCookie(cname, cvalue, exdays) {
       const d = new Date();
@@ -233,6 +243,7 @@ Code, Compile, Run and Debug online from anywhere in world.
         return dl;
         }
       }
+
 </script>
 </body>
 </html>
